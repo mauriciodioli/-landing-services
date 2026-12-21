@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Postulate como agente de call center | Talent Call · DPIA</title>
+  <meta name="description" content="Dejá tus datos en la base de agentes de Talent Call y te contactamos cuando haya una campaña para tu perfil.">
+  <meta property="og:title" content="Postulate como agente de call center | Talent Call">
+  <meta property="og:description" content="Dejá tus datos y te avisamos cuando un call center busque tu perfil.">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/callCenters/landing.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('call_centers.landing') }}"><img src="{{ url_for('static', filename='b2b/dpia-symbol.png') }}" alt=""><span><b>DPIA</b><small>TALENT CALL</small></span></a>
+  <nav class="desktop-nav" aria-label="Navegación principal"><a href="{{ url_for('call_centers.landing') }}">Para call centers</a></nav>
+  <a class="top-cta" href="#formulario">Postularme ↓</a>
+</header>
+<main>
+  <section class="apply-hero">
+    <div class="shell">
+      <p class="eyebrow">BASE DE AGENTES · TALENT CALL</p>
+      <h1>Trabajá en call center.<br>Te avisamos cuando haya una campaña para vos.</h1>
+      <p class="lead">Dejá tus datos una sola vez. Cuando un call center nos pida agentes con tu perfil, te contactamos por WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="apply-body shell" id="formulario">
+    <aside class="apply-aside">
+      <h2>Cómo funciona</h2>
+      <ol>
+        <li><b>Completás el formulario</b><span>Tarda menos de dos minutos.</span></li>
+        <li><b>Te contactamos</b><span>Cuando aparezca una búsqueda que coincida con tu experiencia y horario.</span></li>
+        <li><b>Te capacitamos</b><span>Antes de empezar, te preparamos con el producto y el guion de la campaña.</span></li>
+      </ol>
+      <p class="apply-note">Postularte es gratis. Nunca te vamos a pedir dinero para acceder a un puesto.</p>
+    </aside>
+
+    <form id="candidateForm" class="apply-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="source" value="{{ source }}">
+      <div class="apply-trap" aria-hidden="true"><label>Sitio web<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="apply-grid">
+        <label>Nombre y apellido *<input name="name" required minlength="2" maxlength="120" autocomplete="name"></label>
+        <label>WhatsApp *<input name="whatsapp" required inputmode="tel" maxlength="30" autocomplete="tel" placeholder="+54 9 351 000 0000"></label>
+        <label>Ciudad *<input name="city" required minlength="2" maxlength="80" autocomplete="address-level2" placeholder="Córdoba"></label>
+        <label>País *
+          <select name="country" required>
+            <option value="AR" selected>Argentina</option>
+            <option value="MX">México</option>
+            <option value="PA">Panamá</option>
+            <option value="UY">Uruguay</option>
+            <option value="CL">Chile</option>
+            <option value="PE">Perú</option>
+            <option value="CO">Colombia</option>
+            <option value="OT">Otro</option>
+          </select>
+        </label>
+        <label>Años de experiencia en call center *
+          <select name="experience_years" required>
+            <option value="0">Sin experiencia</option>
+            <option value="1">Menos de 1 año</option>
+            <option value="2">1 a 2 años</option>
+            <option value="3">3 a 5 años</option>
+            <option value="6">Más de 5 años</option>
+          </select>
+        </label>
+        <label>Disponibilidad *
+          <select name="availability" required>
+            <option value="">Elegí una opción</option>
+            <option value="manana">Turno mañana</option>
+            <option value="tarde">Turno tarde</option>
+            <option value="noche">Turno noche</option>
+            <option value="part_time">Part time</option>
+            <option value="full_time">Full time</option>
+            <option value="flexible">Flexible</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="apply-campaigns">
+        <legend>¿En qué campañas trabajaste o te gustaría trabajar? *</legend>
+        <label><input type="checkbox" name="campaign_types" value="ventas">Ventas</label>
+        <label><input type="checkbox" name="campaign_types" value="cobranzas">Cobranzas</label>
+        <label><input type="checkbox" name="campaign_types" value="atencion">Atención al cliente</label>
+        <label><input type="checkbox" name="campaign_types" value="soporte">Soporte técnico</label>
+        <label><input type="checkbox" name="campaign_types" value="encuestas">Encuestas</label>
+      </fieldset>
+
+      <div class="apply-grid">
+        <label>Correo (opcional)<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+        <label>Link a tu CV o LinkedIn (opcional)<input name="profile_url" type="url" maxlength="500" placeholder="https://"></label>
+      </div>
+      <label>Contanos algo más (opcional)<textarea name="notes" maxlength="1000" rows="3" placeholder="Por ejemplo: campañas en las que trabajaste, idiomas, si tenés equipo para trabajar desde casa."></textarea></label>
+
+      <label class="apply-consent"><input type="checkbox" name="privacy_consent" required>Acepto que DPIA Solutions guarde estos datos y me contacte por búsquedas laborales de call center. Puedo pedir que los borren en cualquier momento escribiendo a info@dpia.site.</label>
+
+      <p id="candidateStatus" class="apply-status" role="status" aria-live="polite"></p>
+      <button class="button primary" type="submit" id="candidateSubmit">Enviar postulación</button>
+    </form>
+  </section>
+</main>
+<footer><div class="shell"><a class="brand" href="https://solutions.dpia.site/"><img src="{{ url_for('static', filename='b2b/dpia-symbol.png') }}" alt=""><span><b>DPIA</b><small>SOLUTIONS</small></span></a><p>Procesos · Tecnología · Comercialización</p><span>info@dpia.site</span></div></footer>
+<script src="{{ url_for('static', filename='js/callCenters/postulate.js') }}"></script>
+</body>
+</html>

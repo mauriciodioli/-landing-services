@@ -14,3 +14,18 @@
 
 /* Match the original logo background across public landing headers and footers. */
 .topbar,footer{background:#000;color:#fff}.brand img{background:transparent}
+
+/* Postulantes Talent Call */
+.apply-hero{background:var(--navy);color:#fff;padding:90px 0 80px}.apply-hero h1{font-size:clamp(38px,5vw,66px);letter-spacing:-2px;line-height:1.05}.apply-hero .lead{margin-bottom:0}
+.apply-body{display:grid;grid-template-columns:.75fr 1.25fr;gap:7vw;padding:90px 0 110px;scroll-margin-top:20px}
+.apply-aside h2{font:600 30px var(--display);margin:0 0 24px}.apply-aside ol{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.apply-aside li{padding:20px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.apply-aside li b{font:600 18px var(--display)}.apply-aside li span{color:var(--muted);line-height:1.55}.apply-note{margin-top:28px;border-left:3px solid var(--blue);padding-left:16px;color:var(--muted);line-height:1.6}
+.apply-form{display:flex;flex-direction:column;gap:22px}.apply-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.apply-form label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14px}.apply-form input:not([type=checkbox]),.apply-form select,.apply-form textarea{font:16px var(--font);color:var(--navy);padding:13px 14px;border:1px solid #b9c6d4;border-radius:4px;background:#fff;min-height:48px}.apply-form textarea{resize:vertical}
+.apply-form input:focus-visible,.apply-form select:focus-visible,.apply-form textarea:focus-visible,.apply-form button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.apply-campaigns{border:1px solid var(--line);border-radius:4px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 26px;margin:0}.apply-campaigns legend{font-weight:600;font-size:14px;padding:0 6px}.apply-form .apply-campaigns label{flex-direction:row;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.apply-form input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:none}.apply-form .apply-consent{flex-direction:row;align-items:flex-start;gap:12px;font-weight:400;color:var(--muted);line-height:1.55}
+.apply-form .button{align-self:flex-start;border:0;cursor:pointer;min-height:50px;font-size:16px}.apply-form .button:disabled{opacity:.6;cursor:wait}
+.apply-status{margin:0;min-height:1.5em;font-weight:600}.apply-status[data-kind=ok]{color:#0b6b3a}.apply-status[data-kind=error]{color:#b42318}
+.apply-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.contact .apply-link{display:block;margin-top:34px;color:var(--blue);font-weight:700}
+@media(max-width:950px){.apply-body{grid-template-columns:1fr;gap:50px}.apply-aside{order:2}}@media(max-width:600px){.apply-grid{grid-template-columns:1fr}.apply-hero{padding:70px 0 60px}.apply-body{padding:60px 0 80px}}

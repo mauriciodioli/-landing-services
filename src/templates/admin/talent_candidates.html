@@ -1,0 +1,18 @@
+{% extends 'admin/base.html' %}
+{% block title %}Postulantes Talent Call{% endblock %}{% block heading %}Postulantes Talent Call{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='admin/talent-candidates.js') }}" defer></script>{% endblock %}
+{% block content %}
+<div class="admin-title"><div><h1>Postulantes Talent Call</h1><p>Agentes que dejaron sus datos en call.dpia.site/postulate. Filtrá por ciudad, experiencia o campaña cuando un call center pida agentes.</p></div><button id="exportCandidates" type="button">Descargar CSV</button></div>
+<form id="candidateFilters" class="filters">
+  <input id="candidateSearch" type="search" aria-label="Buscar postulantes" placeholder="Buscar nombre, WhatsApp, correo o notas">
+  <input id="cityFilter" type="search" aria-label="Filtrar por ciudad" placeholder="Ciudad">
+  <select id="countryFilter" aria-label="Filtrar por país"><option value="">Todos los países</option><option value="AR">Argentina</option><option value="MX">México</option><option value="PA">Panamá</option><option value="UY">Uruguay</option><option value="CL">Chile</option><option value="PE">Perú</option><option value="CO">Colombia</option><option value="OT">Otro</option></select>
+  <select id="campaignFilter" aria-label="Filtrar por campaña"><option value="">Todas las campañas</option><option value="ventas">Ventas</option><option value="cobranzas">Cobranzas</option><option value="atencion">Atención al cliente</option><option value="soporte">Soporte técnico</option><option value="encuestas">Encuestas</option></select>
+  <select id="availabilityFilter" aria-label="Filtrar por disponibilidad"><option value="">Cualquier horario</option><option value="manana">Mañana</option><option value="tarde">Tarde</option><option value="noche">Noche</option><option value="part_time">Part time</option><option value="full_time">Full time</option><option value="flexible">Flexible</option></select>
+  <select id="experienceFilter" aria-label="Experiencia mínima"><option value="0">Cualquier experiencia</option><option value="1">1 año o más</option><option value="3">3 años o más</option><option value="6">Más de 5 años</option></select>
+  <button>Buscar</button>
+</form>
+<p id="candidateStatus" role="status" aria-live="polite"></p>
+<div class="table-wrap"><table><thead><tr><th>Postulante</th><th>Ubicación</th><th>Experiencia / campañas</th><th>Disponibilidad</th><th>Registro</th><th>Acciones</th></tr></thead><tbody id="candidatesBody"></tbody></table></div>
+<div class="pagination"><button id="previousPage" type="button">Anterior</button><span id="pageInfo"></span><button id="nextPage" type="button">Siguiente</button></div>
+{% endblock %}
